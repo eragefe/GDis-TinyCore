@@ -1,0 +1,65 @@
+#!/bin/sh
+set -eu
+
+KVER="$(uname -r)"
+TCE="/mnt/card/tce"
+OPT="$TCE/optional"
+ONBOOT="$TCE/onboot.lst"
+BOOTLOCAL="/opt/bootlocal.sh"
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "ERROR: Run this script as root: sudo gdis-crossover-setup"
+    exit 1
+fi
+
+echo "===== CHECK REQUIRED EXTENSIONS ====="
+
+for ext in flask.tcz libasound.tcz gdis-crossover.tcz; do
+    if [ ! -f "$OPT/$ext" ]; then
+        echo "ERROR: Missing $OPT/$ext"
+        exit 1
+    fi
+done
+
+echo "All required extensions are present."
+
+echo
+echo "===== UPDATE ONBOOT.LST ====="
+
+for ext in flask.tcz libasound.tcz gdis-crossover.tcz; do
+    if ! grep -qxF "$ext" "$ONBOOT"; then
+        echo "$ext" >> "$ONBOOT"
+        echo "Added $ext"
+    else
+        echo "$ext already present"
+    fi
+done
+
+echo
+echo "===== UPDATE BOOTLOCAL.SH ====="
+
+if ! grep -qF '# BEGIN GDIS CROSSOVER' "$BOOTLOCAL"; then
+    cat >> "$BOOTLOCAL" <<'STARTUP'
+
+# BEGIN GDIS CROSSOVER
+/usr/local/bin/crossoverd-service start
+sleep 2
+/usr/local/bin/python3.11 /home/tc/app.py &
+# END GDIS CROSSOVER
+STARTUP
+    echo "Crossover startup commands added."
+else
+    echo "Crossover startup commands already present."
+fi
+
+echo
+echo "===== UPDATE MODULE DEPENDENCIES ====="
+depmod "$KVER"
+
+echo
+echo "===== SAVE TINY CORE CONFIGURATION ====="
+filetool.sh -b
+
+echo
+echo "===== REBOOTING ====="
+reboot
