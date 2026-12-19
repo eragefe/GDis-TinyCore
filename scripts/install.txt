@@ -1,0 +1,6 @@
+wget -O /home/tc/gdis-crossover-setup \
+https://eragefe.github.io/GDis-TinyCore/scripts/gdis-crossover-setup
+
+chmod +x /home/tc/gdis-crossover-setup
+
+sudo /home/tc/gdis-crossover-setup
