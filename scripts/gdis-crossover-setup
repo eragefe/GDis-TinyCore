@@ -65,6 +65,7 @@ MODULE_DEST="/lib/modules/$KVER/kernel/sound/soc/codecs"
 mkdir -p "$MODULE_DEST"
 cp "$MODULE_SRC/snd-soc-pcm5102a.ko" "$MODULE_DEST/"
 cp "$MODULE_SRC/snd-soc-es9018k2m_codec.ko" "$MODULE_DEST/"
+rm -f "/lib/modules/$KVER/build"
 depmod "$KVER"
 /usr/local/bin/crossoverd-service start
 sleep 2
@@ -76,6 +77,7 @@ echo "Startup configuration updated."
 
 echo
 echo "===== UPDATE MODULE DEPENDENCIES ====="
+rm -f "/lib/modules/$KVER/build"
 depmod "$KVER"
 
 echo
