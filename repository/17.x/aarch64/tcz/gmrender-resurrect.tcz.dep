@@ -1,0 +1,10 @@
+libdrm.tcz
+gstreamer.tcz
+gst-plugins-good.tcz
+gst-plugins-bad.tcz
+gst-plugins-ugly.tcz
+alsa.tcz
+flac13.tcz
+libsoup3.tcz
+curl.tcz
+neon.tcz

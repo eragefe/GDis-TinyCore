@@ -1,0 +1,1 @@
+b21dd870c8e085c15f1e721f32d5f2c1  libsoup3.tcz

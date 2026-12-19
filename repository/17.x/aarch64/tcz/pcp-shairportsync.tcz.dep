@@ -1,0 +1,11 @@
+openssl.tcz
+libgcrypt.tcz
+pcp-libsoxr.tcz
+pcp-libffmpeg.tcz
+popt.tcz
+libconfig.tcz
+libdaemon.tcz
+libplist.tcz
+libsodium.tcz
+avahi.tcz
+mosquitto.tcz
