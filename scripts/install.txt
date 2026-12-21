@@ -1,6 +1,20 @@
-wget -O /home/tc/gdis-crossover-setup \
-https://eragefe.github.io/GDis-TinyCore/scripts/gdis-crossover-setup
+# Start Gmesiarender services
+#UUID=$(cat /proc/sys/kernel/random/uuid)
+MAC=$(cat /sys/class/net/eth0/address | tr -d ':')
+UUID="00000000-0000-4000-8000-$MAC"
+IP=$(ifconfig eth0 | awk '/inet addr:/ {sub("addr:", "", $2); print $2; exit} /inet / {print $2; exit}')
+gmediarender -d -u "$UUID" -f "GDis DAC on $IP" --gstout-audiosink=alsasink --gstout-initial-volume-db=-12 --gstout-audiodevice=hw:Loopback,0,0
 
-chmod +x /home/tc/gdis-crossover-setup
+# Start crossover services
+/usr/local/bin/crossoverd-service start
+sleep 1
+python3 /home/tc/app.py &
 
-sudo /home/tc/gdis-crossover-setup
+# Start AirPlay services
+sudo /usr/local/etc/init.d/dbus start
+sudo /usr/local/etc/init.d/avahi start
+sudo avahi-publish-service "Crossover" _crossover._tcp 5001 &
+sudo shairport-sync -d -a GDis_DAC_C -d hw:Loopback,0
+
+# Start Squeezelite services
+squeezelite -o hw:Loopback,0 -n GDis_DAC_C -C 2
