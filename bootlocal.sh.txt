@@ -19,5 +19,7 @@ sudo shairport-sync -d -a GDis_DAC_C -d hw:Loopback,0
 # Start Squeezelite services
 squeezelite -o hw:Loopback,0 -n GDis_DAC_C -C 2
 
+aplay -D hw:Loopback,0,0 startup.wav
+
 
 Install command: tce-load -wi gdis-crossover gmediarender pcp-shairportsync pcp-squeezelite
