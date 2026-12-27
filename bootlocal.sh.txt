@@ -1,5 +1,5 @@
 sudo nano /opt/bootlocal.sh
-
+--------------------------------------------------------
 
 # Start Gmesiarender services
 #UUID=$(cat /proc/sys/kernel/random/uuid)
@@ -24,5 +24,6 @@ squeezelite -o hw:Loopback,0 -n GDis_DAC_C -C 2 -z
 
 aplay -D hw:Loopback,0,0 /home/tc/startup.wav
 
+------------------------------------------------------------
 
 Install command: tce-load -wi gdis-crossover gmediarender pcp-shairportsync pcp-squeezelite
