@@ -1,3 +1,6 @@
+sudo nano /opt/bootlocal.sh
+
+
 # Start Gmesiarender services
 #UUID=$(cat /proc/sys/kernel/random/uuid)
 MAC=$(cat /sys/class/net/eth0/address | tr -d ':')
