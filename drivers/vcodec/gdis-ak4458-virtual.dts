@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: GPL-2.0
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "radxa,rockpis", "rockchip,rk3308";
+
+    /* Virtual I2C adapter and AK4458 codec */
+    fragment@0 {
+        target-path = "/";
+
+        __overlay__ {
+            gdis_virtual_i2c: gdis-virtual-i2c {
+                compatible = "gdis,virtual-i2c-adapter";
+                #address-cells = <1>;
+                #size-cells = <0>;
+                status = "okay";
+
+                codec: ak4458@10 {
+                    #sound-dai-cells = <0>;
+                    compatible = "asahi-kasei,ak4458";
+                    reg = <0x10>;
+                    status = "okay";
+                };
+            };
+        };
+    };
+
+    /* Enable physical I2S0 */
+    fragment@1 {
+        target = <&i2s_8ch_0>;
+
+        __overlay__ {
+            #sound-dai-cells = <0>;
+            status = "okay";
+        };
+    };
+
+    /* Disable I2S2 */
+    fragment@2 {
+        target = <&i2s_8ch_2>;
+
+        __overlay__ {
+            status = "disabled";
+        };
+    };
+
+    /* Simple audio card */
+    fragment@3 {
+        target-path = "/";
+
+        __overlay__ {
+            ak4458: ak4458 {
+                compatible = "simple-audio-card";
+                simple-audio-card,name = "DAC";
+                simple-audio-card,format = "i2s";
+                simple-audio-card,mclk-fs = <256>;
+                status = "okay";
+
+                cpu_dai: simple-audio-card,cpu {
+                    sound-dai = <&i2s_8ch_0>;
+                };
+
+                codec_dai: simple-audio-card,codec {
+                    sound-dai = <&codec>;
+                };
+            };
+        };
+    };
+};
